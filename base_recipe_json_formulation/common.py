@@ -11,6 +11,12 @@ PROGRESSION_DIRECTORIES = BASE_DATA_DIRECTORY + "Schematics"
 
 # -----------Key Chains for JSON Parsing
 
+RECIPE_KEY_LISTS = ["mIngredients",
+                    "mProduct",
+                    "mProducedIn",
+                    "mManufacturingDuration"]
+
+RECIPE_BASE_DICT_TYPE_KEY = "Recipe_"
 
 #Key chains for base_recipes and alternate_recipes. The value at the end of these chains we need
 #All chains are relative to the dictionary that is not ignored. 

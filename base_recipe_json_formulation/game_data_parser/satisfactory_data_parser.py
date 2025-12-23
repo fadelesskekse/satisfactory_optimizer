@@ -36,9 +36,9 @@ import json
 
 from abc import ABC, abstractmethod
 from pathlib import Path
-from ..common import RECIPE_DIRECTORIES, MACHINE_DIRECTORIES, PROGRESSION_DIRECTORIES
+from ..common import RECIPE_DIRECTORIES, RECIPE_KEY_LISTS, RECIPE_BASE_DICT_TYPE_KEY
 
-#add commit
+
 #Finish key_list and base_dict_type_key implementation
 #Check working
 #check solid
@@ -74,8 +74,10 @@ from ..common import RECIPE_DIRECTORIES, MACHINE_DIRECTORIES, PROGRESSION_DIRECT
 
 class json_parser(ABC):
     
-    def __init__(self, base_dir: Path):  
+    def __init__(self, base_dir: Path, key_list: list[str], base_dict_type_key: str):  
         self.base_dir: Path = base_dir
+        self.key_list: list[str] = key_list
+        self.base_dict_type_key: str = base_dict_type_key
         self.json_list: list[dict] = []
 
     @abstractmethod
@@ -92,24 +94,24 @@ class json_parser(ABC):
         for json_file in self.base_dir.rglob("*.json"):
         
             self.open_load_json(json_file)
-         
-           # print(f"Loaded JSON file: {json_file.name}")
-            
-            #self.run_json_loader(
-               # key_list = [],
-               # base_dict_type_key= "",
-            #)
+            self.run_json_parser()
+
     
 
 class recipe_json_parser(json_parser):
     
     def __init__(self): 
-        super().__init__(Path(RECIPE_DIRECTORIES))
+        super().__init__(Path(RECIPE_DIRECTORIES),
+                         RECIPE_KEY_LISTS,
+                         RECIPE_BASE_DICT_TYPE_KEY,
+        )
     
         
-    def run_json_parser(self, json_path: Path , key_list: list[str], base_dict_type_key: str):
+    def run_json_parser(self):
         
         json_list = self.json_list
+        
+       # print(f"Json_list: {json_list}")
        
             
             
