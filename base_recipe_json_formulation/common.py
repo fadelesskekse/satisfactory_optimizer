@@ -1,5 +1,4 @@
 
-# -----------Game Data Folders
 
 BASE_DATA_DIRECTORY = "base_recipe_json_formulation/game_jsons/"
 
@@ -8,14 +7,14 @@ RECIPE_DIRECTORIES = BASE_DATA_DIRECTORY + "Recipes"
 MACHINE_DIRECTORIES = BASE_DATA_DIRECTORY + "Machines/Factory"
 PROGRESSION_DIRECTORIES = BASE_DATA_DIRECTORY + "Schematics"
 
-
-# -----------Key Chains for JSON Parsing
-
+#-----------Relevant key names for values we need to extract from game JSONs-------------
 RECIPE_KEY_LISTS = ["mIngredients",
                     "mProduct",
                     "mProducedIn",
                     "mManufacturingDuration"]
 
+#-----------prefix for the value associated with the "Type" key in the game JSONS base list of dictionaries-------------
+#Used to identify the relevant dictionaries in the json files we need to extract data from
 RECIPE_BASE_DICT_TYPE_KEY = "Recipe_"
 
 #Key chains for base_recipes and alternate_recipes. The value at the end of these chains we need
