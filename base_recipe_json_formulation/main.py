@@ -1,8 +1,8 @@
-from base_recipe_json_formulation.game_data_parser.json_parser import recipe_json_parser
+from .game_data_parser.json_parser import RecipeJsonParser
 
 def main():
     
-    recipe_loader = recipe_json_parser()
+    recipe_loader = RecipeJsonParser()
     
     recipe_loader.parse_all_jsons()
 

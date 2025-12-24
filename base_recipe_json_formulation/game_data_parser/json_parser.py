@@ -39,10 +39,7 @@ from pathlib import Path
 from ..common import RECIPE_DIRECTORIES, RECIPE_KEY_LISTS, RECIPE_BASE_DICT_TYPE_KEY
 
 
-#Finish key_list and base_dict_type_key implementation
-#Check working
-#check solid
-#add commit
+#Now start working on parsing logic for recipe subclass
 
 #SOLID PRINCIPLES:
 
@@ -72,7 +69,7 @@ from ..common import RECIPE_DIRECTORIES, RECIPE_KEY_LISTS, RECIPE_BASE_DICT_TYPE
     #Your classes should depend on abstraction classes, not concrete ones. 
     
 
-class json_parser(ABC):
+class JsonParser(ABC):
     
     def __init__(self, base_dir: Path, key_list: list[str], base_dict_type_key: str):  
         self.base_dir: Path = base_dir
@@ -108,7 +105,7 @@ class json_parser(ABC):
 
     
 
-class recipe_json_parser(json_parser):
+class RecipeJsonParser(JsonParser):
     
     def __init__(self): 
         super().__init__(Path(RECIPE_DIRECTORIES),
@@ -116,7 +113,6 @@ class recipe_json_parser(json_parser):
                          RECIPE_BASE_DICT_TYPE_KEY,
         )
     
-        
     def run_json_parser(self):
         
         json_list = self.json_list

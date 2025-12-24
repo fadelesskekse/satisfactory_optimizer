@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from ...game_data_parser.json_parser import recipe_json_parser
+from ...game_data_parser.json_parser import RecipeJsonParser
 
 
 def test_open_load_json_with_incorrect_return_type(monkeypatch: pytest.MonkeyPatch):
@@ -29,7 +29,7 @@ def test_open_load_json_with_incorrect_return_type(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr("builtins.open", fake_open)
     
 
-    recipe_loader = recipe_json_parser()
+    recipe_loader = RecipeJsonParser()
     
     with pytest.raises(TypeError):
         recipe_loader.open_load_json(fake_path) #Need to pass a Path Value
@@ -55,7 +55,7 @@ def test_open_load_json_with_correct_return_type(monkeypatch: pytest.MonkeyPatch
     monkeypatch.setattr("builtins.open", fake_open)
     
 
-    recipe_loader = recipe_json_parser()
+    recipe_loader = RecipeJsonParser()
     recipe_loader.open_load_json(fake_path) #Need to pass a Path Value
     
     succeed = False
