@@ -87,7 +87,17 @@ class json_parser(ABC):
     def open_load_json(self,json_file: Path):
         
         with open(json_file, "r", encoding="utf-8") as f:
-                self.json_list: list[dict] = json.load(f)
+            
+                loaded_json: list[dict] = json.load(f)
+                
+                if not isinstance(loaded_json, list) or not all(isinstance(item, dict) for item in loaded_json):
+                    print("I failed")
+                    raise TypeError(
+                        f"Expected a list of dictionaries from game file {json_file},"
+                        f"Either the loaded_json is not a list, or not all items are dictionaries in that list. ")
+       
+                self.json_list: list[dict] = loaded_json
+               
          
     def parse_all_jsons(self):
         
