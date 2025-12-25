@@ -38,6 +38,7 @@ from abc import ABC, abstractmethod
 from typing import Optional
 
 from pathlib import Path
+from ...common.list_dict_helpers import ListDictHelpers
 from ..common import BASE_DATA_DIRECTORY
 from ..common import RECIPE_DICT_IDENT_KEY_VALUE, RECIPE_DICT_KEY, RECIPE_KEY_LISTS
 
@@ -103,17 +104,28 @@ class JsonParser(ABC):
                 )
 
             self.json_list: list[dict] = loaded_json
+            
+    def find_base_dict(
+        self,
+        json_list: list[dict],
+        key_list: list[tuple[str, str|None]], #maybe change second value of tuple to a list[str]
 
-    #Can I use this to filter? If I pass in the key_list: [(mProducedIn,"assembler"),(mProducedIn,"constructor")], I believe I can
-    #only append recipes to recipe_list_dict that are made in a list of machines I have specified.
-    
-    #If I also want to be able to use the exception, here, my list would be of the size of allowed machines, yet my recipe_dict would in
-    #most cases only be of size 1 since normally there is only one machien that makes an item.
-    
-    #Maybe I could use len(unique # of key[0] values, that way using mProducedin over and over would only require the len(recipe_dict)
-    #to be 1 
-    
-    #Or I make the second element of tuples in key_list to be a list of strs, and check if key_value matches any of them.
+    ) -> list[dict]:
+        
+        recipe_list_dict: list[dict] = []
+        
+        action = ListDictHelpers.remove_recipe_dict_from_list()
+        
+        for dicts in json_list:
+            
+            for key in key_list:
+                
+                ListDictHelpers.list_dict_logic_composer(key,enforce_value = True, enforce_value_true = True, action = action)
+            
+            
+
+
+    '''
     def list_dict_keys_values_grab(
         self,
         json_list: list[dict],
@@ -138,7 +150,7 @@ class JsonParser(ABC):
                 else:
                     recipe_dict[key[0]] = key_value
                     
-            if len(recipe_dict) != len(key_list):
+            if len(recipe_dict) > len(key_list):
                 raise ValueError(
                     f"There should be exactly {len(key_list)} number of dictionaries in recipe_list_dict."
                     f"There is currently {len(recipe_list_dict)} number of dictionaries in it."
@@ -147,6 +159,7 @@ class JsonParser(ABC):
             recipe_list_dict.append(
                 recipe_dict
             )  # for this recipe, store its dictionary in our list
+            '''
 
 
 
