@@ -20,8 +20,20 @@ class ListDictAction:
         
 
 class CorrespondingListDict(ListDictAction):
-    # Function needs the corresponding key, needs the dict of that key
-    def __init__(self, params,):
+    
+    default_params = {
+        "corresponding_key_name": None,
+        "relevant_dict": None,
+        "dict": None,
+        "key": None,
+    }
+    
+    def __init__(self, param_list: list[Any]):
+        
+        params = self.default_params.copy()
+        for param_key, param_val in zip(params.keys(),param_list):
+            params[param_key] = param_val
+
         super().__init__(params)
         
     def func(self) -> list[dict]:
