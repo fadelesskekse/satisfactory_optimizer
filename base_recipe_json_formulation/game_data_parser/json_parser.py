@@ -38,7 +38,8 @@ from abc import ABC, abstractmethod
 from typing import Optional
 
 from pathlib import Path
-from ...common.list_dict_helpers import ListDictHelpers
+from ...common.list_dict_helpers import *
+from ...common.list_dict_action import CorrespondingListDict
 from ..common import BASE_DATA_DIRECTORY
 from ..common import RECIPE_DICT_IDENT_KEY_VALUE, RECIPE_DICT_KEY, RECIPE_KEY_LISTS
 
@@ -104,64 +105,26 @@ class JsonParser(ABC):
                 )
 
             self.json_list: list[dict] = loaded_json
-            
-    def find_base_dict(
+
+    def find_base_list_dict(
         self,
-        json_list: list[dict],
-        key_list: list[tuple[str, str|None]], #maybe change second value of tuple to a list[str]
-
+        list_dict: list[dict],
+        key_list: list[tuple[str, str]],
+        action_params: dict = {
+            "corresponding_key_name": RECIPE_DICT_KEY,
+            "relevant_dict": None,
+        },
+        enforce_value: bool = True,
+        enforce_value_true: bool = True,
     ) -> list[dict]:
-        
-        recipe_list_dict: list[dict] = []
-        
-        action = ListDictHelpers.remove_recipe_dict_from_list()
-        
-        for dicts in json_list:
-            
-            for key in key_list:
-                
-                ListDictHelpers.list_dict_logic_composer(key,enforce_value = True, enforce_value_true = True, action = action)
-            
-            
-
-
-    '''
-    def list_dict_keys_values_grab(
-        self,
-        json_list: list[dict],
-       # key_list: list[tuple[str, str|None]], #maybe change second value of tuple to a list[str]
-        key_list: list[tuple[str, list[str]|None]],
-
-    ) -> list[dict]:
-        recipe_list_dict: list[dict] = []
-
-        for dicts in json_list:
-            recipe_dict: dict = {}
-
-            for key in key_list:  # for every key in key_list, store the key_value pair in our own dict. The key is of type tuple
-                key_value = dicts.get(
-                    key[0]
-                )  # key[0] is the key name. key[1] is the optional enforced value that key[0] needs to have
-                # to append dicts.get
-
-                if key[1] is not None: 
-                    if key_value in key[1]: #If key_value matches at least one value in key[1]
-                        recipe_dict[key[0]] = key_value
-                else:
-                    recipe_dict[key[0]] = key_value
-                    
-            if len(recipe_dict) > len(key_list):
-                raise ValueError(
-                    f"There should be exactly {len(key_list)} number of dictionaries in recipe_list_dict."
-                    f"There is currently {len(recipe_list_dict)} number of dictionaries in it."
-                )
-
-            recipe_list_dict.append(
-                recipe_dict
-            )  # for this recipe, store its dictionary in our list
-            '''
-
-
+        base_list_dict = manipulate_list_dict(
+            list_dict=list_dict,
+            key_list=key_list,
+            action=CorrespondingListDict(action_params),
+            enforce_value=enforce_value,
+            enforce_value_true=enforce_value_true,
+        )
+        return base_list_dict
 
     def parse_json(self):
         for json_file in self.base_dir.rglob("*.json"):
@@ -172,17 +135,11 @@ class JsonParser(ABC):
 class RecipeJsonParser(JsonParser):
     def __init__(self):
         super().__init__(
-            Path(BASE_DATA_DIRECTORY),
-            RECIPE_KEY_LISTS,
-            RECIPE_DICT_IDENT_KEY_VALUE,
-            RECIPE_DICT_KEY,
+            base_dir=Path(BASE_DATA_DIRECTORY),
+            key_list=RECIPE_KEY_LISTS,
+            base_dict_ident_key=RECIPE_DICT_IDENT_KEY_VALUE,
+            list_dic_key=RECIPE_DICT_KEY,
         )
 
     def run_json_parser(self):
-        pass
-
-        # recipe_list: list[dict] = self.list_dict_selector()
-
-        # do the acutal parsing here.
-
-        # for recipes in recipe_list:
+        recipe_list_dict = self.find_base_list_dict(self.base_dir, self.key_list)
