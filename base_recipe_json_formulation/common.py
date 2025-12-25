@@ -1,9 +1,6 @@
 BASE_DATA_DIRECTORY = "base_recipe_json_formulation/game_jsons/"
 
-RECIPE_DICT_IDENT_KEY_VALUE = (
-    "NativeClass",
-    "/Script/CoreUObject.Class'/Script/FactoryGame.FGRecipe'",
-)
+RECIPE_DICT_IDENT_KEY_VALUE = [("NativeClass","/Script/CoreUObject.Class'/Script/FactoryGame.FGRecipe'")]
 RECIPE_DICT_KEY = "Classes"
 
 

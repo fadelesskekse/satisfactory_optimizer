@@ -79,12 +79,12 @@ class JsonParser(ABC):
         self,
         base_dir: Path,
         key_list: list[str],
-        base_dict_ident_key: tuple[str, str],
+        base_dict_ident_key: list[tuple[str, str]],
         list_dic_key: str,
     ):
         self.base_dir: Path = base_dir
         self.key_list: list[str] = key_list
-        self.base_dict_ident_key: tuple[str, str] = base_dict_ident_key
+        self.base_dict_ident_key: list[tuple[str, str]] = base_dict_ident_key
         self.list_dic_key: str = list_dic_key
         self.json_list: list[dict] = []
 
@@ -110,21 +110,38 @@ class JsonParser(ABC):
         self,
         list_dict: list[dict],
         key_list: list[tuple[str, str]],
-        action_params: dict = {
-            "corresponding_key_name": RECIPE_DICT_KEY,
-            "relevant_dict": None,
-        },
+        action_params: list[Any],
         enforce_value: bool = True,
         enforce_value_true: bool = True,
     ) -> list[dict]:
-        base_list_dict = manipulate_list_dict(
+        temp_list_dict = manipulate_list_dict(
             list_dict=list_dict,
             key_list=key_list,
             action=CorrespondingListDict(action_params),
             enforce_value=enforce_value,
             enforce_value_true=enforce_value_true,
         )
-        return base_list_dict
+        return temp_list_dict
+ 
+    def add_key_values_in_dict_and_append(
+        self,
+        list_dict: list[dict],
+        key_list: list[tuple[str, str]],
+        action_params: list[Any],
+        enforce_value: bool = False,
+        enforce_value_true: bool = True,
+        ) -> list[dict]:
+        temp_list_dict = manipulate_list_dict(
+            list_dict=list_dict,
+            key_list=key_list,
+            action=CorrespondingListDict(action_params),
+            enforce_value=enforce_value,
+            enforce_value_true=enforce_value_true,
+        )
+        return temp_list_dict
+
+
+    
 
     def parse_json(self):
         for json_file in self.base_dir.rglob("*.json"):
@@ -142,4 +159,10 @@ class RecipeJsonParser(JsonParser):
         )
 
     def run_json_parser(self):
-        recipe_list_dict = self.find_base_list_dict(self.base_dir, self.key_list)
+        recipe_list_dict = self.find_base_list_dict(list_dic = self.base_dir,
+                                                    key_list = self.base_dict_ident_key,
+                                                    action_params = [RECIPE_DICT_KEY])
+        
+        recipe_list_dict = self.add_key_values_in_dict_and_append(list_dic = recipe_list_dict,
+                                                    key_list = self.key_list,
+                                                    action_params = [RECIPE_DICT_KEY,None]) #figure out what these should be
