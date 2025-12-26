@@ -69,6 +69,21 @@ SCHEMATIC_KEY_LISTS = [
     ("mUnlocks", None),
 ]
 
+GENERATOR_DICT_IDENT_KEY_VALUE = (
+    "NativeClass", "/Script/CoreUObject.Class'/Script/FactoryGame.FGBuildableGeneratorFuel'",
+)
+
+GENERATOR_DICT_KEY = "Classes"
+
+GENERATOR_KEY_LISTS = [
+    ("ClassName", None),
+    ("mFuel", None),
+    ("mRequiresSupplementalResource", None),
+    ("mSupplementalLoadAmount", None),
+    ("mSupplementalToPowerRatio", None),
+    ("mPowerProduction", None),
+]
+
 
 
 

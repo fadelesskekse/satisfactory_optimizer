@@ -9,6 +9,7 @@ from ..common import MACHINE_DICT_IDENT_KEY_VALUE, MACHINE_DICT_KEY, MACHINE_KEY
 from ..common import EXTRACTOR_DICT_IDENT_KEY_VALUE, EXTRACTOR_DICT_KEY, EXTRACTOR_KEY_LISTS
 from ..common import WATER_DICT_IDENT_KEY_VALUE, WATER_DICT_KEY, WATER_KEY_LISTS
 from ..common import SCHEMATIC_DICT_IDENT_KEY_VALUE, SCHEMATIC_DICT_KEY, SCHEMATIC_KEY_LISTS
+from ..common import GENERATOR_DICT_IDENT_KEY_VALUE, GENERATOR_DICT_KEY, GENERATOR_KEY_LISTS
 # Now start working on parsing logic for recipe subclass
 
 # SOLID PRINCIPLES:
@@ -204,5 +205,12 @@ class SchematicJsonParser(JsonParser):
             list_dic_key=SCHEMATIC_DICT_KEY,
         )
 
- 
-        
+class GeneratorJsonParser(JsonParser):
+    def __init__(self):
+        super().__init__(
+            base_dir=Path(BASE_DATA_DIRECTORY),
+            key_list=GENERATOR_KEY_LISTS,
+            base_dict_ident_key=GENERATOR_DICT_IDENT_KEY_VALUE,
+            list_dic_key=GENERATOR_DICT_KEY,
+        )
+     
