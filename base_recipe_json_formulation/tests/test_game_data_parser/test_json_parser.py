@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from ...game_data_parser.json_parser import RecipeJsonParser
+from common.list_dict_helpers import ListSiftAlgorithms as LSA
 
 
 def test_open_load_json_with_incorrect_return_type(monkeypatch: pytest.MonkeyPatch):
@@ -85,3 +86,31 @@ def test_generate_list_dict_on_desired_keys_bad_key_enforce():
         test_list_dict = recipe_loader.generate_list_dict_on_desired_keys(list_dict = test_list_dict,
                                                                       key_list = test_key_list,
                                                                       key_value_enforce=test_bad_key_value_enforce)
+        
+
+def test_generate_list_dict_on_desired_keys_unequal_input_output_length(monkeypatch: pytest.MonkeyPatch):
+    
+    recipe_loader = RecipeJsonParser()
+    
+    test_dict = {"mProducedIn": "test_produced_in", "mIngredients":"test_ingredient"}
+    test_list_dict: list[dict] = [test_dict.copy() for _ in range(2)]
+    
+    test_key_list = [("mProduced",None), ("mIngred",None)]
+    test_bad_key_value_enforce: tuple[bool,bool] = (False,True) #First element shoudl be false for this function
+    
+    def fake_add_key_value_pair_to_dict_and_append_list_dict(list_dict = test_list_dict,
+                                                                      key_list = test_key_list,
+                                                                      key_value_enforce=test_bad_key_value_enforce):
+        return [{"test": "value"}]
+    
+    
+    
+    monkeypatch.setattr("common.list_dict_helpers.ListSiftAlgorithms.add_key_value_pair_to_dict_and_append_list_dict", 
+                        fake_add_key_value_pair_to_dict_and_append_list_dict)
+    
+    with pytest.raises(ValueError):
+        
+        test_list_dict = recipe_loader.generate_list_dict_on_desired_keys(list_dict = test_list_dict,
+                                                                      key_list = test_key_list,
+                                                                      key_value_enforce=test_bad_key_value_enforce)
+    
