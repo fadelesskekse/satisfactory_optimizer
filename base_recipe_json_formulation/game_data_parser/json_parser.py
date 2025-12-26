@@ -1,4 +1,3 @@
-
 import json
 from abc import ABC
 from pathlib import Path
@@ -54,13 +53,11 @@ class JsonParser(ABC):
 
     def open_load_json(self, json_file: Path):
         with open(json_file, "r", encoding="utf-16") as f:
-            
             loaded_json: list[dict] = json.load(f)
 
             if not isinstance(loaded_json, list) or not all(
                 isinstance(item, dict) for item in loaded_json
             ):
-             
                 raise TypeError(
                     f"Expected a list of dictionaries from game file {json_file},"
                     f"Either the loaded_json is not a list, or not all items are dictionaries in that list. "
@@ -80,13 +77,15 @@ class JsonParser(ABC):
             list_dict=list_dict,
             key_list=key_list,
             corresponding_key=corresponding_key,
-            num_resp = num_resp,
+            num_resp=num_resp,
             key_value_enforce=key_value_enforce,
         )
-        
+
         if len(temp_list_dict) == 0:
-            raise ValueError("Output of find_base_list_dict should be a list of dicts, it is empty."
-                             f"Type is {type(temp_list_dict)}")
+            raise ValueError(
+                "Output of find_base_list_dict should be a list of dicts, it is empty."
+                f"Type is {type(temp_list_dict)}"
+            )
         return temp_list_dict
 
     def generate_list_dict_on_desired_keys(
@@ -101,41 +100,52 @@ class JsonParser(ABC):
             key_value_enforce=key_value_enforce,
         )
         if len(temp_list_dict) == 0:
-            raise ValueError("Output of generate_list_dict_on_desired_keys should be a list of dicts, it is empty."
-                             f"Type is {type(temp_list_dict)}")
+            raise ValueError(
+                "Output of generate_list_dict_on_desired_keys should be a list of dicts, it is empty."
+                f"Type is {type(temp_list_dict)}"
+            )
         
+        if len(temp_list_dict) != len(list_dict):
+            raise ValueError(" Input to generate_list_dict_on_desired_keys() should have same length as output."
+                             f"Input is of size: {len(list_dict)}, output is of size {len(temp_list_dict)}")
+
         return temp_list_dict
-    
+
     def run_json_parser(self) -> list[dict]:
         list_dict = self.find_base_list_dict(
-            list_dict=self.json_list, 
+            list_dict=self.json_list,
             key_list=self.base_dict_ident_key,
             corresponding_key=self.list_dic_key,
-            num_resp = 1
+            num_resp=1,
         )
         
+        #if list_dict is same length before and after the function below
 
         list_dict = self.generate_list_dict_on_desired_keys(
-             list_dict=list_dict,
-             key_list=self.key_list,
-         ) 
-        
+            list_dict=list_dict,
+            key_list=self.key_list,
+        )
+
         if len(list_dict) == 0:
-            raise ValueError("The output of run_json_parser should be a list of dicts, it is empty."
-                             f"Type is {type(list_dict)}")
+            raise ValueError(
+                "The output of run_json_parser should be a list of dicts, it is empty."
+                f"Type is {type(list_dict)}"
+            )
 
         return list_dict
 
-    def parse_json(self) ->list[dict]:
+    def parse_json(self) -> list[dict]:
         list_dict: list[dict] = []
         for json_file in self.base_dir.rglob("*.json"):
             self.open_load_json(json_file)
             list_dict = self.run_json_parser()
-        
+
         if len(list_dict) == 0:
-            raise ValueError("The output of Parse Json should be a list of dicts, it is empty."
-                             f"Type is {type(list_dict)}")
-            
+            raise ValueError(
+                "The output of Parse Json should be a list of dicts, it is empty."
+                f"Type is {type(list_dict)}"
+            )
+
         return list_dict
 
 
@@ -147,4 +157,5 @@ class RecipeJsonParser(JsonParser):
             base_dict_ident_key=RECIPE_DICT_IDENT_KEY_VALUE,
             list_dic_key=RECIPE_DICT_KEY,
         )
+        
 

@@ -71,12 +71,3 @@ def test_open_load_json_with_correct_return_type(monkeypatch: pytest.MonkeyPatch
     assert succeed
 
 
-def test_list_dict_keys_values_grab_single_correct_constrainted_key_value():  # assert that the valu
-    fake_list_dict: list[dict] = [("test_key", "correct_test_value")]
-
-
-def test_list_dict_keys_values_grab_single_incorrect_constrainted_key_value():
-    fake_list_dict: list[dict] = [("test_key", "incorrect_test_value")]
-
-
-# def test_list_dict_keys_values_grab_multiple_unconstrained_key_value:
