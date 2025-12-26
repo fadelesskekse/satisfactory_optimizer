@@ -1,45 +1,9 @@
-# I need to load various game json files, and search for specific key value pairs in each json.
-# Those key-value pair key names and values are dependent on what type of json file it is.
-# For example, "base_recipes" and "alternate_recipes" have different key name and values needed for extraction
-# Than the key values that are needed from "machines"
-
-# I have 3 types of json files I need to parse
-# 1. base_recipes and alternate_recipes
-# a. mProducedIn
-# b. mIngredients
-# c. mProduct
-
-
-# 2. machines
-# a. mPowerConsumption
-
-# 3. progression
-
-# a. mRecipes
-# b. mTechTier
-
-# Each of these key names have several different sub dictionaries that we actually need to access the values from.
-# For example, mProduct ultimately has a key with a value of ObjectName that we need to access the value from
-# I will assume that the json files are all strucutured similarly to each other in their respective groups.
-
-# I will define specific key_chains for each item I need:
-
-# Key chains for base_recipes and alternate_recipes
-
-# ["mIngredients", "ItemClass", "ObjectName"] -> Value at ObjectName
-# ["mIngredients", "Amount"] -> Value at Amount
-
-# ["mProduct","ItemClass", "ObjectName"] -> Value at ObjectName
-# ["mProduct", "Amount"] -> Value at Amount
 
 import json
-
-from abc import ABC, abstractmethod
-from typing import Optional
-
+from abc import ABC
 from pathlib import Path
-from ...common.list_dict_helpers import *
-from ...common.list_dict_action import CorrespondingListDict
+
+from common.list_dict_helpers import ListSiftAlgorithms as LSA
 from ..common import BASE_DATA_DIRECTORY
 from ..common import RECIPE_DICT_IDENT_KEY_VALUE, RECIPE_DICT_KEY, RECIPE_KEY_LISTS
 
@@ -78,27 +42,25 @@ class JsonParser(ABC):
     def __init__(
         self,
         base_dir: Path,
-        key_list: list[str],
-        base_dict_ident_key: list[tuple[str, str]],
+        key_list: list[tuple[str, None]],
+        base_dict_ident_key: tuple[str, str],
         list_dic_key: str,
     ):
         self.base_dir: Path = base_dir
-        self.key_list: list[str] = key_list
-        self.base_dict_ident_key: list[tuple[str, str]] = base_dict_ident_key
+        self.key_list: list[tuple[str, None]] = key_list
+        self.base_dict_ident_key: tuple[str, str] = base_dict_ident_key
         self.list_dic_key: str = list_dic_key
         self.json_list: list[dict] = []
 
-    @abstractmethod
-    def run_json_parser(self, key_list: list[str], base_dict_type_key: str):
-        pass
-
     def open_load_json(self, json_file: Path):
-        with open(json_file, "r", encoding="utf-8") as f:
+        with open(json_file, "r", encoding="utf-16") as f:
+            
             loaded_json: list[dict] = json.load(f)
 
             if not isinstance(loaded_json, list) or not all(
                 isinstance(item, dict) for item in loaded_json
             ):
+             
                 raise TypeError(
                     f"Expected a list of dictionaries from game file {json_file},"
                     f"Either the loaded_json is not a list, or not all items are dictionaries in that list. "
@@ -109,44 +71,72 @@ class JsonParser(ABC):
     def find_base_list_dict(
         self,
         list_dict: list[dict],
-        key_list: list[tuple[str, str]],
-        action_params: list[Any],
-        enforce_value: bool = True,
-        enforce_value_true: bool = True,
+        key_list: tuple[str, str],
+        corresponding_key: str,
+        num_resp: int = 1,
+        key_value_enforce: tuple[bool, bool] = (True, True),
     ) -> list[dict]:
-        temp_list_dict = manipulate_list_dict(
+        temp_list_dict = LSA.corresponding_list_dict(
             list_dict=list_dict,
             key_list=key_list,
-            action=CorrespondingListDict(action_params),
-            enforce_value=enforce_value,
-            enforce_value_true=enforce_value_true,
+            corresponding_key=corresponding_key,
+            num_resp = num_resp,
+            key_value_enforce=key_value_enforce,
         )
+        
+        if len(temp_list_dict) == 0:
+            raise ValueError("Output of find_base_list_dict should be a list of dicts, it is empty."
+                             f"Type is {type(temp_list_dict)}")
         return temp_list_dict
- 
-    def add_key_values_in_dict_and_append(
+
+    def generate_list_dict_on_desired_keys(
         self,
         list_dict: list[dict],
-        key_list: list[tuple[str, str]],
-        action_params: list[Any],
-        enforce_value: bool = False,
-        enforce_value_true: bool = True,
-        ) -> list[dict]:
-        temp_list_dict = manipulate_list_dict(
+        key_list: list[tuple[str, None]],
+        key_value_enforce: tuple[bool, bool] = (False, True),
+    ) -> list[dict]:
+        temp_list_dict = LSA.add_key_value_pair_to_dict_and_append_list_dict(
             list_dict=list_dict,
             key_list=key_list,
-            action=CorrespondingListDict(action_params),
-            enforce_value=enforce_value,
-            enforce_value_true=enforce_value_true,
+            key_value_enforce=key_value_enforce,
         )
+        if len(temp_list_dict) == 0:
+            raise ValueError("Output of generate_list_dict_on_desired_keys should be a list of dicts, it is empty."
+                             f"Type is {type(temp_list_dict)}")
+        
         return temp_list_dict
-
-
     
+    def run_json_parser(self) -> list[dict]:
+        list_dict = self.find_base_list_dict(
+            list_dict=self.json_list, 
+            key_list=self.base_dict_ident_key,
+            corresponding_key=self.list_dic_key,
+            num_resp = 1
+        )
+        
 
-    def parse_json(self):
+        list_dict = self.generate_list_dict_on_desired_keys(
+             list_dict=list_dict,
+             key_list=self.key_list,
+         ) 
+        
+        if len(list_dict) == 0:
+            raise ValueError("The output of run_json_parser should be a list of dicts, it is empty."
+                             f"Type is {type(list_dict)}")
+
+        return list_dict
+
+    def parse_json(self) ->list[dict]:
+        list_dict: list[dict] = []
         for json_file in self.base_dir.rglob("*.json"):
             self.open_load_json(json_file)
-            self.run_json_parser()
+            list_dict = self.run_json_parser()
+        
+        if len(list_dict) == 0:
+            raise ValueError("The output of Parse Json should be a list of dicts, it is empty."
+                             f"Type is {type(list_dict)}")
+            
+        return list_dict
 
 
 class RecipeJsonParser(JsonParser):
@@ -158,11 +148,3 @@ class RecipeJsonParser(JsonParser):
             list_dic_key=RECIPE_DICT_KEY,
         )
 
-    def run_json_parser(self):
-        recipe_list_dict = self.find_base_list_dict(list_dic = self.base_dir,
-                                                    key_list = self.base_dict_ident_key,
-                                                    action_params = [RECIPE_DICT_KEY])
-        
-        recipe_list_dict = self.add_key_values_in_dict_and_append(list_dic = recipe_list_dict,
-                                                    key_list = self.key_list,
-                                                    action_params = [RECIPE_DICT_KEY,None]) #figure out what these should be

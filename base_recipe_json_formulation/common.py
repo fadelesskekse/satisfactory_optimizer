@@ -1,11 +1,16 @@
 BASE_DATA_DIRECTORY = "base_recipe_json_formulation/game_jsons/"
 
-RECIPE_DICT_IDENT_KEY_VALUE = [("NativeClass","/Script/CoreUObject.Class'/Script/FactoryGame.FGRecipe'")]
+RECIPE_DICT_IDENT_KEY_VALUE = ("NativeClass", "/Script/CoreUObject.Class'/Script/FactoryGame.FGRecipe'",)
+
 RECIPE_DICT_KEY = "Classes"
 
-
-# -----------Relevant key names for values we need to extract from game JSONs-------------
-RECIPE_KEY_LISTS = ["mIngredients", "mProduct", "mProducedIn", "mManufacturingDuration"]
+RECIPE_KEY_LISTS = [
+    ("mDisplayName",None),
+    ("mIngredients", None),
+    ("mProduct", None),
+    ("mProducedIn", None),
+    ("mManufacturingDuration", None),
+]
 
 
 # -----------prefix for the value associated with the "Type" key in the game JSONS base list of dictionaries-------------
