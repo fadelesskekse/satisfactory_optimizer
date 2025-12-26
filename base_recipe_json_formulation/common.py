@@ -57,6 +57,18 @@ WATER_KEY_LISTS = [
     ("mItemsPerCycle", None),
 ]
 
+SCHEMATIC_DICT_IDENT_KEY_VALUE = (
+    "NativeClass","/Script/CoreUObject.Class'/Script/FactoryGame.FGSchematic'",
+)
+
+SCHEMATIC_DICT_KEY = "Classes"
+
+SCHEMATIC_KEY_LISTS = [
+    ("ClassName", None),
+    ("mTechTier", None),
+    ("mUnlocks", None),
+]
+
 
 
 

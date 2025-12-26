@@ -24,7 +24,7 @@ class ListSiftAlgorithms:
             return False
 
     @staticmethod
-    def corresponding_list_dict(
+    def corresponding_value(
         list_dict: list[dict],
         key_list: tuple[str, str | None],
         corresponding_key: str,
@@ -33,10 +33,6 @@ class ListSiftAlgorithms:
     ) -> list[dict]:
         temp_list_dict: list[dict] = []
         
-        if key_value_enforce[0] == False:
-            raise ValueError("For add_key_value_pair_to_dict_and_append_list_dict(), key_value_enforce[0] should always be True, it was False")
-            
-
         ctr: int = 0
 
         for dicts in list_dict:

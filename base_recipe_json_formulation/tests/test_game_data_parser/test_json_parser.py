@@ -10,7 +10,7 @@ def test_open_load_json_with_incorrect_return_type(monkeypatch: pytest.MonkeyPat
     fake_path = Path("fake_path.json")
 
     def fake_json_load(f):
-        print("I entered here")
+        
         return {
             "list1": [1, 2, 3],
             "list2": [4, 5, 6],
@@ -113,4 +113,81 @@ def test_generate_list_dict_on_desired_keys_unequal_input_output_length(monkeypa
         test_list_dict = recipe_loader.generate_list_dict_on_desired_keys(list_dict = test_list_dict,
                                                                       key_list = test_key_list,
                                                                       key_value_enforce=test_bad_key_value_enforce)
+        
+def test_find_base_list_dict_if_call_to_corresponding_key_value_returns_str(monkeypatch: pytest.MonkeyPatch):
     
+    recipe_loader = RecipeJsonParser()
+    
+    test_dict = {"mProducedIn": "test_produced_in", "mIngredients":"test_ingredient"}
+    test_list_dict: list[dict] = [test_dict.copy() for _ in range(2)]
+    
+    test_key_list = [("mProduced","hi"), ("mIngred","hi")]
+    test_key_value_enforce: tuple[bool,bool] = (True,True) #First element shoudl be false for this function
+    
+    test_corresponding_key = "Classes"
+    
+    
+    def fake_corresponding_value(list_dict=test_list_dict,
+                                 key_list= test_key_list,
+                                 corresponding_key = test_corresponding_key,
+                                 num_resp = 1,
+                                 key_value_enforce = test_key_value_enforce):
+        
+        
+        return "test_str"
+        #return test_list_dict
+        
+    
+    monkeypatch.setattr("common.list_dict_helpers.ListSiftAlgorithms.corresponding_value", 
+                    fake_corresponding_value)
+    
+    
+    
+    with pytest.raises(TypeError):
+    
+        recipe_loader.find_base_list_dict(list_dict = test_list_dict,
+                                        key_list = test_key_list,
+                                        corresponding_key=test_corresponding_key,
+                                       )  
+        
+def test_find_base_list_dict_if_call_to_corresponding_key_value_returns_list_dict(monkeypatch: pytest.MonkeyPatch):
+    
+    recipe_loader = RecipeJsonParser()
+    
+    test_dict = {"mProducedIn": "test_produced_in", "mIngredients":"test_ingredient"}
+    test_list_dict: list[dict] = [test_dict.copy() for _ in range(2)]
+    
+    test_key_list = [("mProduced","hi"), ("mIngred","hi")]
+    test_key_value_enforce: tuple[bool,bool] = (True,True) #First element shoudl be false for this function
+    
+    test_corresponding_key = "Classes"
+    
+    
+    def fake_corresponding_value(list_dict=test_list_dict,
+                                 key_list= test_key_list,
+                                 corresponding_key = test_corresponding_key,
+                                 num_resp = 1,
+                                 key_value_enforce = test_key_value_enforce):
+        
+        
+        return test_list_dict
+        #return "str"
+        
+    
+    monkeypatch.setattr("common.list_dict_helpers.ListSiftAlgorithms.corresponding_value", 
+                    fake_corresponding_value)
+    
+    try:
+        recipe_loader.find_base_list_dict(
+        list_dict=test_list_dict,
+        key_list=test_key_list,
+        corresponding_key=test_corresponding_key,
+    )
+        assert True
+        
+    except TypeError:
+        
+        assert False
+    
+    
+  

@@ -8,6 +8,7 @@ from ..common import RECIPE_DICT_IDENT_KEY_VALUE, RECIPE_DICT_KEY, RECIPE_KEY_LI
 from ..common import MACHINE_DICT_IDENT_KEY_VALUE, MACHINE_DICT_KEY, MACHINE_KEY_LISTS
 from ..common import EXTRACTOR_DICT_IDENT_KEY_VALUE, EXTRACTOR_DICT_KEY, EXTRACTOR_KEY_LISTS
 from ..common import WATER_DICT_IDENT_KEY_VALUE, WATER_DICT_KEY, WATER_KEY_LISTS
+from ..common import SCHEMATIC_DICT_IDENT_KEY_VALUE, SCHEMATIC_DICT_KEY, SCHEMATIC_KEY_LISTS
 # Now start working on parsing logic for recipe subclass
 
 # SOLID PRINCIPLES:
@@ -74,13 +75,16 @@ class JsonParser(ABC):
         num_resp: int = 1,
         key_value_enforce: tuple[bool, bool] = (True, True),
     ) -> list[dict]:
-        temp_list_dict = LSA.corresponding_list_dict(
+        temp_list_dict = LSA.corresponding_value(
             list_dict=list_dict,
             key_list=key_list,
             corresponding_key=corresponding_key,
             num_resp=num_resp,
             key_value_enforce=key_value_enforce,
         )
+        
+        if isinstance(temp_list_dict,list) == 0  or all(isinstance(dicts,dict) for dicts in temp_list_dict) == 0:
+            raise TypeError(f"find_base_list_dict() requires corresponding_list_dict() to return a list[dict]")
 
         if len(temp_list_dict) == 0:
             raise ValueError(
@@ -173,15 +177,6 @@ class MachineJsonParser(JsonParser):
             list_dic_key=MACHINE_DICT_KEY,
         )
         
-class MachineJsonParser(JsonParser):
-    def __init__(self):
-        super().__init__(
-            base_dir=Path(BASE_DATA_DIRECTORY),
-            key_list=MACHINE_KEY_LISTS,
-            base_dict_ident_key=MACHINE_DICT_IDENT_KEY_VALUE,
-            list_dic_key=MACHINE_DICT_KEY,
-        )
-        
 class ExtractorJsonParser(JsonParser):
     def __init__(self):
         super().__init__(
@@ -200,4 +195,14 @@ class WaterJsonParser(JsonParser):
             list_dic_key=WATER_DICT_KEY,
         )
 
+class SchematicJsonParser(JsonParser):
+    def __init__(self):
+        super().__init__(
+            base_dir=Path(BASE_DATA_DIRECTORY),
+            key_list=SCHEMATIC_KEY_LISTS,
+            base_dict_ident_key=SCHEMATIC_DICT_IDENT_KEY_VALUE,
+            list_dic_key=SCHEMATIC_DICT_KEY,
+        )
 
+    #def nested_find_list_dict(self):
+        

@@ -1,4 +1,4 @@
-from .game_data_parser.json_parser import RecipeJsonParser, MachineJsonParser, ExtractorJsonParser ,WaterJsonParser
+from .game_data_parser.json_parser import RecipeJsonParser, MachineJsonParser, ExtractorJsonParser ,WaterJsonParser, SchematicJsonParser
 
 
 def main():
@@ -14,10 +14,16 @@ def main():
     water_loader = WaterJsonParser()
     water_list_dict = water_loader.parse_json()
     
+    
+    
+    schematic_loader = SchematicJsonParser()
+    schematic_list_dict = schematic_loader.parse_json()
+    
     #print(f"Recipe_list_dict: {recipe_list_dict}")
-   # print(f"Machine_list_dict: {machine_list_dict}")
-    print(f"Extractor_list_dict: {extractor_list_dict}")
-   # print(f"Water_list_dict: {water_list_dict}")
+    #print(f"Machine_list_dict: {machine_list_dict}")
+    #print(f"Extractor_list_dict: {extractor_list_dict}")
+    #print(f"Water_list_dict: {water_list_dict}")
+    print(f"Schematic_list_dict: {schematic_list_dict[0]}")
 
 
 
