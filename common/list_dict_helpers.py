@@ -32,6 +32,10 @@ class ListSiftAlgorithms:
         key_value_enforce: tuple[bool, bool] = (True, True),
     ) -> list[dict]:
         temp_list_dict: list[dict] = []
+        
+        if key_value_enforce[0] == False:
+            raise ValueError("For add_key_value_pair_to_dict_and_append_list_dict(), key_value_enforce[0] should always be True, it was False")
+            
 
         ctr: int = 0
 
@@ -82,9 +86,6 @@ class ListSiftAlgorithms:
     ) -> list[dict]:
         temp_list_dict: list[dict] = []
         
-        if key_value_enforce[0] == True:
-            raise ValueError("For add_key_value_pair_to_dict_and_append_list_dict(), key_value_enforce[0] should always be false, it was True")
-            
 
         for dicts in list_dict:
             temp_dict: dict = {}

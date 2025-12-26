@@ -71,3 +71,17 @@ def test_open_load_json_with_correct_return_type(monkeypatch: pytest.MonkeyPatch
     assert succeed
 
 
+def test_generate_list_dict_on_desired_keys_bad_key_enforce():
+    recipe_loader = RecipeJsonParser()
+    
+    test_dict = {"mProducedIn": "test_produced_in", "mIngredients":"test_ingredient"}
+    test_list_dict: list[dict] = [test_dict.copy() for _ in range(2)]
+    
+    test_key_list = [("mProduced",None), ("mIngred",None)]
+    test_bad_key_value_enforce: tuple[bool,bool] = (True,True) #First element shoudl be false for this function
+    
+    with pytest.raises(ValueError):
+        
+        test_list_dict = recipe_loader.generate_list_dict_on_desired_keys(list_dict = test_list_dict,
+                                                                      key_list = test_key_list,
+                                                                      key_value_enforce=test_bad_key_value_enforce)

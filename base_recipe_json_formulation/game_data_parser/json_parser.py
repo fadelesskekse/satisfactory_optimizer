@@ -94,6 +94,11 @@ class JsonParser(ABC):
         key_list: list[tuple[str, None]],
         key_value_enforce: tuple[bool, bool] = (False, True),
     ) -> list[dict]:
+        
+        if key_value_enforce[0] == True:
+            raise ValueError("For generate_list_dict_on_desired_keys(), key_value_enforce[0] should always be false, it was True")
+            
+        
         temp_list_dict = LSA.add_key_value_pair_to_dict_and_append_list_dict(
             list_dict=list_dict,
             key_list=key_list,
