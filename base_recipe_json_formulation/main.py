@@ -1,14 +1,27 @@
-from .game_data_parser.json_parser import RecipeJsonParser
+from .game_data_parser.json_parser import RecipeJsonParser, MachineJsonParser, ExtractorJsonParser ,WaterJsonParser
 
 
 def main():
     recipe_loader = RecipeJsonParser()
     recipe_list_dict = recipe_loader.parse_json()
+    
+    machine_loader = MachineJsonParser()
+    machine_list_dict = machine_loader.parse_json()
+    
+    extractor_loader = ExtractorJsonParser()
+    extractor_list_dict = extractor_loader.parse_json()
+    
+    water_loader = WaterJsonParser()
+    water_list_dict = water_loader.parse_json()
+    
+    #print(f"Recipe_list_dict: {recipe_list_dict}")
+   # print(f"Machine_list_dict: {machine_list_dict}")
+    print(f"Extractor_list_dict: {extractor_list_dict}")
+   # print(f"Water_list_dict: {water_list_dict}")
 
-    for dicts in recipe_list_dict:
-        if dicts.get("mDisplayName") == "Iron Ingot":
-            print(dicts)
-            break
+
+
+    
 
 
 if __name__ == "__main__":

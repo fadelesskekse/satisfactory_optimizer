@@ -8,17 +8,57 @@ RECIPE_DICT_IDENT_KEY_VALUE = (
 RECIPE_DICT_KEY = "Classes"
 
 RECIPE_KEY_LISTS = [
-    ("mDisplayName", None),
+    ("ClassName", None),
     ("mIngredients", None),
     ("mProduct", None),
     ("mProducedIn", None),
     ("mManufacturingDuration", None),
 ]
 
+MACHINE_DICT_IDENT_KEY_VALUE = (
+    "NativeClass",
+    "/Script/CoreUObject.Class'/Script/FactoryGame.FGBuildableManufacturer'",
+)
 
-# -----------prefix for the value associated with the "Type" key in the game JSONS base list of dictionaries-------------
-# Used to identify the relevant dictionaries in the json files we need to extract data from
-RECIPE_BASE_DICT_TYPE_KEY = "Recipe_"
+MACHINE_DICT_KEY = "Classes"
+
+MACHINE_KEY_LISTS = [
+    ("ClassName", None),
+    ("mPowerConsumption", None),
+]
+
+EXTRACTOR_DICT_IDENT_KEY_VALUE = (
+    "NativeClass",
+    "/Script/CoreUObject.Class'/Script/FactoryGame.FGBuildableResourceExtractor'",
+)
+
+EXTRACTOR_DICT_KEY = "Classes"
+
+EXTRACTOR_KEY_LISTS = [
+    ("ClassName", None),
+    ("mPowerConsumption", None),
+    ("mExtractCycleTime", None),
+    ("mItemsPerCycle", None),
+]
+
+
+
+WATER_DICT_IDENT_KEY_VALUE = (
+    "NativeClass",
+    "/Script/CoreUObject.Class'/Script/FactoryGame.FGBuildableWaterPump'",
+)
+
+WATER_DICT_KEY = "Classes"
+
+WATER_KEY_LISTS = [
+    ("ClassName", None),
+    ("mPowerConsumption", None),
+    ("mExtractCycleTime", None),
+    ("mItemsPerCycle", None),
+]
+
+
+
 
 # Key chains for base_recipes and alternate_recipes. The value at the end of these chains we need
 # All chains are relative to the dictionary that is not ignored.

@@ -5,8 +5,9 @@ from pathlib import Path
 from common.list_dict_helpers import ListSiftAlgorithms as LSA
 from ..common import BASE_DATA_DIRECTORY
 from ..common import RECIPE_DICT_IDENT_KEY_VALUE, RECIPE_DICT_KEY, RECIPE_KEY_LISTS
-
-
+from ..common import MACHINE_DICT_IDENT_KEY_VALUE, MACHINE_DICT_KEY, MACHINE_KEY_LISTS
+from ..common import EXTRACTOR_DICT_IDENT_KEY_VALUE, EXTRACTOR_DICT_KEY, EXTRACTOR_KEY_LISTS
+from ..common import WATER_DICT_IDENT_KEY_VALUE, WATER_DICT_KEY, WATER_KEY_LISTS
 # Now start working on parsing logic for recipe subclass
 
 # SOLID PRINCIPLES:
@@ -163,4 +164,40 @@ class RecipeJsonParser(JsonParser):
             list_dic_key=RECIPE_DICT_KEY,
         )
         
+class MachineJsonParser(JsonParser):
+    def __init__(self):
+        super().__init__(
+            base_dir=Path(BASE_DATA_DIRECTORY),
+            key_list=MACHINE_KEY_LISTS,
+            base_dict_ident_key=MACHINE_DICT_IDENT_KEY_VALUE,
+            list_dic_key=MACHINE_DICT_KEY,
+        )
+        
+class MachineJsonParser(JsonParser):
+    def __init__(self):
+        super().__init__(
+            base_dir=Path(BASE_DATA_DIRECTORY),
+            key_list=MACHINE_KEY_LISTS,
+            base_dict_ident_key=MACHINE_DICT_IDENT_KEY_VALUE,
+            list_dic_key=MACHINE_DICT_KEY,
+        )
+        
+class ExtractorJsonParser(JsonParser):
+    def __init__(self):
+        super().__init__(
+            base_dir=Path(BASE_DATA_DIRECTORY),
+            key_list=EXTRACTOR_KEY_LISTS,
+            base_dict_ident_key= EXTRACTOR_DICT_IDENT_KEY_VALUE,
+            list_dic_key=EXTRACTOR_DICT_KEY,
+        )
+
+class WaterJsonParser(JsonParser):
+    def __init__(self):
+        super().__init__(
+            base_dir=Path(BASE_DATA_DIRECTORY),
+            key_list=WATER_KEY_LISTS,
+            base_dict_ident_key=WATER_DICT_IDENT_KEY_VALUE,
+            list_dic_key=WATER_DICT_KEY,
+        )
+
 
