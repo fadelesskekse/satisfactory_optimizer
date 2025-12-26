@@ -1,3 +1,5 @@
+from typing import Any
+
 class ListSiftAlgorithms:
     @staticmethod
     def key_value_match(
@@ -28,10 +30,11 @@ class ListSiftAlgorithms:
         list_dict: list[dict],
         key_list: tuple[str, str | None],
         corresponding_key: str,
-        num_resp: int,
+        num_resp: int = 1,
         key_value_enforce: tuple[bool, bool] = (True, True),
-    ) -> list[dict]:
-        temp_list_dict: list[dict] = []
+    ) -> Any:
+        
+        corresponding_value: Any = None
         
         ctr: int = 0
 
@@ -48,27 +51,20 @@ class ListSiftAlgorithms:
                         f"We have exceeded this number by at least 1."
                     )
 
-                temp_list_dict = dicts.get(corresponding_key)
+                temp_value = dicts.get(corresponding_key) 
+                
+                if temp_value == None:
+                    raise ValueError("dict with the matching key does not have the corresponding key in it.")
+                corresponding_value = temp_value
 
-        if temp_list_dict == None:
+        if corresponding_value == None:
             raise ValueError(
-                "Corresponding Key was not found in the key_matched dictionary."
+                "No dicts match the key_value passed"
             )
+            
+        return corresponding_value
 
-        if len(temp_list_dict) == 0:
-            raise ValueError(
-                "Output of corresponding_list_dict should be a list of dicts, it is empty."
-                f"Type is {type(temp_list_dict)}"
-            )
-
-        if isinstance(temp_list_dict, list) and all(
-            isinstance(item, dict) for item in temp_list_dict
-        ):
-            return temp_list_dict
-        else:
-            raise TypeError(
-                f"Returned Value should be of Type list[dict], but it is not."
-            )
+  
 
     @staticmethod
     def add_key_value_pair_to_dict_and_append_list_dict(
